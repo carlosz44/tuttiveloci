@@ -5,22 +5,32 @@
   export let src = '';
   export let description = '';
   let visible = false;
-  let mountedT = () => {};
-  const toggle = () => {
-    visible = !visible;
-    mountedT();
+  let mounted = false;
+  let defaultOverflow = '';
+
+  const open = () => (visible = true);
+  const close = () => (visible = false);
+
+  // Close only when the backdrop itself is clicked, not the image.
+  const closeOnBackdrop = event => {
+    if (event.target === event.currentTarget) close();
   };
+  const closeOnEscape = event => {
+    if (visible && event.key === 'Escape') close();
+  };
+
   onMount(() => {
-    let defaultOverflow = document.body.style.overflow;
-    mountedT = () => {
-      if (visible) {
-        document.body.style.overflow = 'hidden';
-      } else {
-        document.body.style.overflow = defaultOverflow;
-      }
-    };
+    defaultOverflow = document.body.style.overflow;
+    mounted = true;
   });
+
+  // Lock page scroll while the lightbox is open.
+  $: if (mounted) {
+    document.body.style.overflow = visible ? 'hidden' : defaultOverflow;
+  }
 </script>
+
+<svelte:window on:keydown={closeOnEscape} />
 
 <style>
   .cover {
@@ -47,30 +57,32 @@
   }
   .svelte-lightbox {
     position: absolute;
-    /* background-color: transparent; */
     max-width: 90%;
     max-height: 90%;
     z-index: 1000002;
   }
 </style>
 
-<div class="static cursor-zoom-in" on:click={toggle}>
+<button type="button" class="static cursor-zoom-in" on:click={open}>
   <slot />
-</div>
+</button>
 
 {#if visible}
-  <div class="cover">
+  <div class="cover" role="dialog" aria-modal="true" aria-label={description || 'Imagen ampliada'}>
+    <!-- Clicks on the backdrop close the dialog; keyboard users close it with Escape or the × button. -->
     <div
       class="svelte-lightbox-overlay"
+      role="presentation"
       {style}
       transition:fade={{ duration: 500 }}
-      on:click={toggle}>
-      <div class="svelte-lightbox" on:click={toggle}>
+      on:click={closeOnBackdrop}>
+      <div class="svelte-lightbox">
         <div class="flex justify-end">
           <button
-            on:click={toggle}
-            class="text-white hover:text-gray-400 text-5xl tutti-transitions"
-            size="xs">
+            type="button"
+            on:click={close}
+            aria-label="Cerrar"
+            class="text-white hover:text-gray-400 text-5xl leading-normal tutti-transitions">
             ×
           </button>
         </div>

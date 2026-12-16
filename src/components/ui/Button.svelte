@@ -4,6 +4,8 @@
 </script>
 
 <style>
+  @reference '../../utils.css';
+
   .btn-outline {
     @apply py-4 px-16 font-open transition duration-500;
   }

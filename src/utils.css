@@ -1,7 +1,30 @@
 /* Import Tailwind as Global Utils */
-@import 'tailwindcss/base';
-@import 'tailwindcss/components';
-@import 'tailwindcss/utilities';
+@import 'tailwindcss' source('.');
+
+@theme {
+  --color-tutti-blue: #3abbd1;
+  --color-tutti-orange: #ed9c32;
+  --color-tutti-red: #ac2e3a;
+  --color-tutti-grey: #353535;
+  --color-tutti-text: #5a5a5a;
+  --color-contact: #f4f2f2;
+  --color-header: rgba(248, 248, 248, 0.85);
+
+  --font-nunito: 'Nunito', sans-serif;
+  --font-open: 'Open Sans', sans-serif;
+}
+
+@utility smooth {
+  scroll-behavior: smooth;
+}
+
+@utility bg-hero {
+  background-image: url('/images/tutti-veloci-hero.jpg');
+}
+
+@utility bg-cart {
+  background-image: url('/images/cart-background.jpg');
+}
 
 @layer base {
   html {
@@ -11,29 +34,28 @@
     @apply font-nunito;
   }
   h2 {
-    @apply text-3xl text-tutti-grey text-center;
-  }
-  @screen sm {
-    h2 {
-      @apply text-5xl;
-    }
+    @apply text-3xl leading-normal text-tutti-grey text-center sm:text-5xl;
   }
   h3 {
-    @apply text-2xl text-tutti-grey text-center;
+    @apply text-2xl leading-normal text-tutti-grey text-center;
   }
   p {
     @apply text-tutti-text text-justify;
   }
-}
 
-@layer utilities {
-  .smooth {
-    scroll-behavior: smooth;
+  /* Keep the Tailwind 1 defaults the site was designed with. */
+  button,
+  [role='button'] {
+    cursor: pointer;
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: #a0aec0;
   }
 }
 
 .main-layout {
-  @apply max-w-screen-xl mx-auto;
+  @apply max-w-7xl mx-auto;
 }
 .social-button-bg {
   @apply bg-tutti-grey rounded-full mx-1 p-3 flex transition duration-500;
