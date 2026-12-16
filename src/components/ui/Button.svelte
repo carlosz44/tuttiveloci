@@ -3,6 +3,8 @@
   export let type;
 </script>
 
+<button class="btn-outline btn-outline-color" {type}>{text}</button>
+
 <style>
   @reference '../../utils.css';
 
@@ -18,5 +20,3 @@
     @apply bg-tutti-red;
   }
 </style>
-
-<button class="btn-outline btn-outline-color" type={type}>{text}</button>

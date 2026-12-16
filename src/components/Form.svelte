@@ -81,8 +81,7 @@
     placeholder="Mensaje"
     bind:value={values.message}
     on:change={() => validateField('message')}
-    on:blur={() => validateField('message')}
-  ></textarea>
+    on:blur={() => validateField('message')}></textarea>
   {#if errors.message}<small>{errors.message}</small>{/if}
   <Button text="Contactar" type="submit" />
 </form>

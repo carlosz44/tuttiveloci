@@ -5,7 +5,11 @@
   let name = 'Tutti Veloci';
 </script>
 
-<header class="fixed w-full p-1 tutti-transitions {y < 50 ? 'bg-transparent': 'bg-header shadow-xs'}">
+<header
+  class="fixed w-full p-1 tutti-transitions {y < 50
+    ? 'bg-transparent'
+    : 'bg-header shadow-xs'}"
+>
   <div class="main-layout px-8 hidden md:flex items-center justify-between">
     <div class="flex items-center mr-6">
       <a href="#inicio" class="w-16">
@@ -17,7 +21,8 @@
         <a
           href={item.link}
           class="uppercase text-tutti-text tutti-transitions
-          hover:text-tutti-orange ml-16">
+          hover:text-tutti-orange ml-16"
+        >
           {item.name}
         </a>
       {/each}

@@ -32,6 +32,45 @@
 
 <svelte:window on:keydown={closeOnEscape} />
 
+<button type="button" class="static cursor-zoom-in" on:click={open}>
+  <slot />
+</button>
+
+{#if visible}
+  <div
+    class="cover"
+    role="dialog"
+    aria-modal="true"
+    aria-label={description || 'Imagen ampliada'}
+  >
+    <!-- Clicks on the backdrop close the dialog; keyboard users close it with Escape or the × button. -->
+    <div
+      class="svelte-lightbox-overlay"
+      role="presentation"
+      {style}
+      transition:fade={{ duration: 500 }}
+      on:click={closeOnBackdrop}
+    >
+      <div class="svelte-lightbox">
+        <div class="flex justify-end">
+          <button
+            type="button"
+            on:click={close}
+            aria-label="Cerrar"
+            class="text-white hover:text-gray-400 text-5xl leading-normal tutti-transitions"
+          >
+            ×
+          </button>
+        </div>
+        <div class="max-h-screen overflow-scroll">
+          <img class="overflow-auto" {src} alt={description} />
+          <p class="text-center text-white">{description}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+{/if}
+
 <style>
   .cover {
     position: fixed;
@@ -62,35 +101,3 @@
     z-index: 1000002;
   }
 </style>
-
-<button type="button" class="static cursor-zoom-in" on:click={open}>
-  <slot />
-</button>
-
-{#if visible}
-  <div class="cover" role="dialog" aria-modal="true" aria-label={description || 'Imagen ampliada'}>
-    <!-- Clicks on the backdrop close the dialog; keyboard users close it with Escape or the × button. -->
-    <div
-      class="svelte-lightbox-overlay"
-      role="presentation"
-      {style}
-      transition:fade={{ duration: 500 }}
-      on:click={closeOnBackdrop}>
-      <div class="svelte-lightbox">
-        <div class="flex justify-end">
-          <button
-            type="button"
-            on:click={close}
-            aria-label="Cerrar"
-            class="text-white hover:text-gray-400 text-5xl leading-normal tutti-transitions">
-            ×
-          </button>
-        </div>
-        <div class="max-h-screen overflow-scroll">
-          <img class="overflow-auto" {src} alt={description} />
-          <p class="text-center text-white">{description}</p>
-        </div>
-      </div>
-    </div>
-  </div>
-{/if}
