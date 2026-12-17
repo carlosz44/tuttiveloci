@@ -13,13 +13,13 @@
   ];
 </script>
 
-<svelte:window bind:scrollY={y}/>
+<svelte:window bind:scrollY={y} />
 
 <Header {menuItems} {y} />
 <!-- TODO: Verificar scroll en componente header -->
 <Hero />
 <main>
-  <Nosotros  />
+  <Nosotros />
   <Carta />
   <Contacto />
 </main>

@@ -1,7 +1,12 @@
-public/bundle.*
-public/utils.*
-package-lock.json
-yarn.lock
+# Build output
+dist
+.out
+storybook-static
+
+# Local environment variables
+.env
+.env.*
+!.env.example
 
 ### Node ###
 # Logs
@@ -61,4 +66,3 @@ jspm_packages
 Network Trash Folder
 Temporary Items
 .apdisk
-.env

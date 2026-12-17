@@ -5,11 +5,13 @@
   let modalSrc = 'images/carta-tutti-full.jpg';
 </script>
 
-<section id="carta" class="bg-cart bg-cover lg:bg-bottom pt-20 flex flex-col items-center">
-  <img src={img} alt="Nuestra Carta" class="w-32 pb-8">
+<section
+  id="carta"
+  class="bg-cart bg-cover lg:bg-bottom pt-20 flex flex-col items-center"
+>
+  <img src={img} alt="Nuestra Carta" class="w-32 pb-8" />
   <h2>Nuestra Carta</h2>
   <Modal src={modalSrc}>
-    <img {src} alt="Tabla Menú" class="w-1/2 mx-auto">
+    <img {src} alt="Tabla Menú" class="w-1/2 mx-auto" />
   </Modal>
-
 </section>

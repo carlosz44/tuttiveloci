@@ -1,53 +1,87 @@
 <script>
   import Button from './ui/Button.svelte';
-  import FieldArea from './ui/FieldArea.svelte';
-  import { Form, Field, ErrorMessage } from 'svelte-forms-lib';
   import * as yup from 'yup';
-  let phone = T_PHONE;
-  console.log(phone);
+  const phone = T_PHONE;
 
-  const formProps = {
-    initialValues: { name: '', email: '', message: '' },
-    validationSchema: yup.object().shape({
-      name: yup.string().required(),
-      email: yup
-        .string()
-        .email()
-        .required(),
-      message: yup.string().required(),
-    }),
-    onSubmit: values => {
-      const name = `Hola!%0D%0ASoy%20${values.name.split(' ').join('%20')}`;
-      const mail = `mi%20correo%20es%20${values.email}`;
-      const message = `y%20este%20es%20mi%20mensaje:%0D%0A${values.message.replace(
-        /\n/g,
-        '%0A',
-      )}`;
-      const link = `https://${
-        window.innerWidth < 801 ? 'api' : 'web'
-      }.whatsapp.com/send?phone=${phone}&text=${name},%20${mail}%20${message}`;
+  const schema = yup.object({
+    name: yup.string().required(),
+    email: yup.string().email().required(),
+    message: yup.string().required(),
+  });
 
-      if (window.innerWidth < 801) {
-        window.location.href = link;
-      } else {
-        window.open(link, '_blank');
-      }
-    },
-    // TODO: Clear form
+  const emptyErrors = () => ({ name: '', email: '', message: '' });
+  let values = { name: '', email: '', message: '' };
+  let errors = emptyErrors();
+
+  // Validate one field when it changes or loses focus.
+  const validateField = async field => {
+    try {
+      await schema.validateAt(field, values);
+      errors[field] = '';
+    } catch (error) {
+      errors[field] = error.message;
+    }
   };
-  console.log(formProps);
+
+  const sendToWhatsApp = ({ name, email, message }) => {
+    const greeting = `Hola!%0D%0ASoy%20${name.split(' ').join('%20')}`;
+    const mail = `mi%20correo%20es%20${email}`;
+    const text = `y%20este%20es%20mi%20mensaje:%0D%0A${message.replace(
+      /\n/g,
+      '%0A',
+    )}`;
+    const link = `https://${
+      window.innerWidth < 801 ? 'api' : 'web'
+    }.whatsapp.com/send?phone=${phone}&text=${greeting},%20${mail}%20${text}`;
+
+    if (window.innerWidth < 801) {
+      window.location.href = link;
+    } else {
+      window.open(link, '_blank');
+    }
+  };
+
+  const handleSubmit = async () => {
+    try {
+      await schema.validate(values, { abortEarly: false });
+      errors = emptyErrors();
+      sendToWhatsApp(values);
+      // TODO: Clear form
+    } catch (error) {
+      errors = emptyErrors();
+      for (const { path, message } of error.inner) errors[path] = message;
+    }
+  };
 </script>
 
-<Form class="flex flex-col" {...formProps}>
-  <Field class="contact-input" name="name" placeholder="Nombre" />
-  <ErrorMessage name="name" />
-  <Field class="contact-input" name="email" type="email" placeholder="E-mail" />
-  <ErrorMessage name="email" />
-  <FieldArea
+<form class="flex flex-col" on:submit|preventDefault={handleSubmit}>
+  <input
+    class="contact-input"
+    name="name"
+    type="text"
+    placeholder="Nombre"
+    bind:value={values.name}
+    on:change={() => validateField('name')}
+    on:blur={() => validateField('name')}
+  />
+  {#if errors.name}<small>{errors.name}</small>{/if}
+  <input
+    class="contact-input"
+    name="email"
+    type="email"
+    placeholder="E-mail"
+    bind:value={values.email}
+    on:change={() => validateField('email')}
+    on:blur={() => validateField('email')}
+  />
+  {#if errors.email}<small>{errors.email}</small>{/if}
+  <textarea
     class="pb-12 contact-input-text"
     name="message"
-    type="text"
-    placeholder="Mensaje" />
-  <ErrorMessage name="message" />
+    placeholder="Mensaje"
+    bind:value={values.message}
+    on:change={() => validateField('message')}
+    on:blur={() => validateField('message')}></textarea>
+  {#if errors.message}<small>{errors.message}</small>{/if}
   <Button text="Contactar" type="submit" />
-</Form>
+</form>

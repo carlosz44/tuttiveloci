@@ -3,7 +3,11 @@
   export let type;
 </script>
 
+<button class="btn-outline btn-outline-color" {type}>{text}</button>
+
 <style>
+  @reference '../../utils.css';
+
   .btn-outline {
     @apply py-4 px-16 font-open transition duration-500;
   }
@@ -16,5 +20,3 @@
     @apply bg-tutti-red;
   }
 </style>
-
-<button class="btn-outline btn-outline-color" type={type}>{text}</button>
