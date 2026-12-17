@@ -1,0 +1,25 @@
+# Weekly dependency updates. Minor and patch bumps arrive as one grouped PR;
+# major versions get their own PR so they can be reviewed separately.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Storybook's svelte2tsx does not accept TypeScript 7 yet (see
+      # package.json). Remove this once it does.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      github-actions:
+        patterns: ['*']
