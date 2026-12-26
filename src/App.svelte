@@ -5,7 +5,7 @@
   import Carta from './components/Carta.svelte';
   import Contacto from './components/Contacto.svelte';
   import Footer from './components/Footer.svelte';
-  let y = 0;
+  let y = $state(0);
   let menuItems = [
     { link: '#nosotros', name: 'Nosotros' },
     { link: '#carta', name: 'Carta' },

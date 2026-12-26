@@ -1,6 +1,12 @@
 <script>
-  export let prev = 'Prev';
-  export let next = 'Next';
+  /**
+   * @typedef {Object} Props
+   * @property {string} [prev]
+   * @property {string} [next]
+   */
+
+  /** @type {Props} */
+  let { prev = 'Prev', next = 'Next' } = $props();
 </script>
 
 <div class="inline-flex">

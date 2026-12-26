@@ -1,6 +1,12 @@
 <script>
-  export let title = 'Password';
-  export let desc = '';
+  /**
+   * @typedef {Object} Props
+   * @property {string} [title]
+   * @property {string} [desc]
+   */
+
+  /** @type {Props} */
+  let { title = 'Password', desc = '' } = $props();
 </script>
 
 <div class="w-full px-3">

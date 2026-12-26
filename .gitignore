@@ -2,6 +2,7 @@
 dist
 .out
 storybook-static
+.storybook/storybook.lock
 
 # Local environment variables
 .env

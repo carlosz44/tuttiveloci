@@ -1,12 +1,16 @@
 <script>
   import { fade } from 'svelte/transition';
-  import { onMount } from 'svelte';
-  export let style = '';
-  export let src = '';
-  export let description = '';
-  let visible = false;
-  let mounted = false;
-  let defaultOverflow = '';
+  /**
+   * @typedef {Object} Props
+   * @property {string} [style]
+   * @property {string} [src]
+   * @property {string} [description]
+   * @property {import('svelte').Snippet} [children]
+   */
+
+  /** @type {Props} */
+  let { style = '', src = '', description = '', children } = $props();
+  let visible = $state(false);
 
   const open = () => (visible = true);
   const close = () => (visible = false);
@@ -19,21 +23,21 @@
     if (visible && event.key === 'Escape') close();
   };
 
-  onMount(() => {
-    defaultOverflow = document.body.style.overflow;
-    mounted = true;
+  // Lock page scroll while the lightbox is open, then restore it.
+  $effect(() => {
+    if (!visible) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
   });
-
-  // Lock page scroll while the lightbox is open.
-  $: if (mounted) {
-    document.body.style.overflow = visible ? 'hidden' : defaultOverflow;
-  }
 </script>
 
-<svelte:window on:keydown={closeOnEscape} />
+<svelte:window onkeydown={closeOnEscape} />
 
-<button type="button" class="static cursor-zoom-in" on:click={open}>
-  <slot />
+<button type="button" class="static cursor-zoom-in" onclick={open}>
+  {@render children?.()}
 </button>
 
 {#if visible}
@@ -49,13 +53,13 @@
       role="presentation"
       {style}
       transition:fade={{ duration: 500 }}
-      on:click={closeOnBackdrop}
+      onclick={closeOnBackdrop}
     >
       <div class="svelte-lightbox">
         <div class="flex justify-end">
           <button
             type="button"
-            on:click={close}
+            onclick={close}
             aria-label="Cerrar"
             class="text-white hover:text-gray-400 text-5xl leading-normal tutti-transitions"
           >

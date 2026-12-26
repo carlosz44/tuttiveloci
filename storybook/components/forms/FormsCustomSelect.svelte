@@ -1,5 +1,5 @@
 <script>
-  export let options = ['one', 'two', 'three'];
+  let { options = ['one', 'two', 'three'] } = $props();
 </script>
 
 <div class="inline-block relative w-64">
