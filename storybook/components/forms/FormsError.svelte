@@ -1,7 +1,13 @@
 <script>
-  export let title = '';
-  export let placeholder = '';
-  export let errorMessage = '';
+  /**
+   * @typedef {Object} Props
+   * @property {string} [title]
+   * @property {string} [placeholder]
+   * @property {string} [errorMessage]
+   */
+
+  /** @type {Props} */
+  let { title = '', placeholder = '', errorMessage = '' } = $props();
 </script>
 
 <div class="w-full md:w-1/2 px-3 mb-6 md:mb-0">

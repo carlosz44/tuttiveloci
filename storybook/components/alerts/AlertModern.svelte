@@ -1,6 +1,12 @@
 <script>
-  export let mainText = '';
-  export let secondaryText = '';
+  /**
+   * @typedef {Object} Props
+   * @property {string} [mainText]
+   * @property {string} [secondaryText]
+   */
+
+  /** @type {Props} */
+  let { mainText = '', secondaryText = '' } = $props();
 </script>
 
 <div class="bg-indigo-900 text-center py-4 lg:px-4">

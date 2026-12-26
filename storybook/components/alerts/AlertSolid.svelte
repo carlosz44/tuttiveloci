@@ -1,5 +1,11 @@
 <script>
-  export let mainText = '';
+  /**
+   * @typedef {Object} Props
+   * @property {string} [mainText]
+   */
+
+  /** @type {Props} */
+  let { mainText = '' } = $props();
 </script>
 
 <div

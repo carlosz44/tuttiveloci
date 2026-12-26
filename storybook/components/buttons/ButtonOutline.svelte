@@ -1,5 +1,11 @@
 <script>
-  export let text = '';
+  /**
+   * @typedef {Object} Props
+   * @property {string} [text]
+   */
+
+  /** @type {Props} */
+  let { text = '' } = $props();
 </script>
 
 <button class="btn-outline btn-outline-color">{text}</button>

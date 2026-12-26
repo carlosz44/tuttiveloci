@@ -1,6 +1,12 @@
 <script>
-  export let menuItems = [];
-  export let y = 0;
+  /**
+   * @typedef {Object} Props
+   * @property {any} [menuItems]
+   * @property {number} [y]
+   */
+
+  /** @type {Props} */
+  let { menuItems = [], y = 0 } = $props();
   let src = 'images/logo.png';
   let name = 'Tutti Veloci';
 </script>

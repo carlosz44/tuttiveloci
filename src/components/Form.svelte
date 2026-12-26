@@ -10,8 +10,8 @@
   });
 
   const emptyErrors = () => ({ name: '', email: '', message: '' });
-  let values = { name: '', email: '', message: '' };
-  let errors = emptyErrors();
+  let values = $state({ name: '', email: '', message: '' });
+  let errors = $state(emptyErrors());
 
   // Validate one field when it changes or loses focus.
   const validateField = async field => {
@@ -41,7 +41,8 @@
     }
   };
 
-  const handleSubmit = async () => {
+  const handleSubmit = async event => {
+    event.preventDefault();
     try {
       await schema.validate(values, { abortEarly: false });
       errors = emptyErrors();
@@ -54,15 +55,15 @@
   };
 </script>
 
-<form class="flex flex-col" on:submit|preventDefault={handleSubmit}>
+<form class="flex flex-col" onsubmit={handleSubmit}>
   <input
     class="contact-input"
     name="name"
     type="text"
     placeholder="Nombre"
     bind:value={values.name}
-    on:change={() => validateField('name')}
-    on:blur={() => validateField('name')}
+    onchange={() => validateField('name')}
+    onblur={() => validateField('name')}
   />
   {#if errors.name}<small>{errors.name}</small>{/if}
   <input
@@ -71,8 +72,8 @@
     type="email"
     placeholder="E-mail"
     bind:value={values.email}
-    on:change={() => validateField('email')}
-    on:blur={() => validateField('email')}
+    onchange={() => validateField('email')}
+    onblur={() => validateField('email')}
   />
   {#if errors.email}<small>{errors.email}</small>{/if}
   <textarea
@@ -80,8 +81,8 @@
     name="message"
     placeholder="Mensaje"
     bind:value={values.message}
-    on:change={() => validateField('message')}
-    on:blur={() => validateField('message')}></textarea>
+    onchange={() => validateField('message')}
+    onblur={() => validateField('message')}></textarea>
   {#if errors.message}<small>{errors.message}</small>{/if}
   <Button text="Contactar" type="submit" />
 </form>

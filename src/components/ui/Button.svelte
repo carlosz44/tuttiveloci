@@ -1,6 +1,12 @@
 <script>
-  export let text = '';
-  export let type;
+  /**
+   * @typedef {Object} Props
+   * @property {string} [text]
+   * @property {any} type
+   */
+
+  /** @type {Props} */
+  let { text = '', type } = $props();
 </script>
 
 <button class="btn-outline btn-outline-color" {type}>{text}</button>
