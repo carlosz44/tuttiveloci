@@ -24,21 +24,21 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@storybook/addon-a11y": "^11.0.7",
-    "@storybook/addon-docs": "^11.0.7",
-    "@storybook/svelte-vite": "^11.0.7",
-    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@storybook/addon-a11y": "^11.1.2",
+    "@storybook/addon-docs": "^11.1.2",
+    "@storybook/svelte-vite": "^11.1.2",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@tailwindcss/vite": "^4.3.5",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-svelte": "^3.24.1",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "prettier": "^3.10.3",
     "prettier-plugin-svelte": "^4.2.0",
     "storybook": "^11.0.6",
     "svelte": "^5.63.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "vite": "^8.4.5"
+    "vite": "^8.4.6"
   }
 }
